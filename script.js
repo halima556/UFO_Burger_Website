@@ -40,6 +40,7 @@ const isLowEndDevice =
   (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4) ||
   (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4);
 const isPerformanceLite = FORCE_PERFORMANCE_LITE || prefersReducedMotion || prefersReducedData || isLowEndDevice;
+const ENABLE_MENU_MOTION = false;
 const investorWhatsAppRaw = String(document.body.dataset.investorWhatsapp || "").trim();
 const investorWhatsAppNumber = investorWhatsAppRaw.replace(/\D/g, "");
 const leadTypeOptions = new Set(["Customer", "Investor", "Partner", "Other"]);
@@ -172,25 +173,7 @@ function setupNavDrawer() {
   navLinks.forEach((link) => link.addEventListener("click", closeNavMenu));
 }
 
-// Создает одну звездочку в случайной позиции
-function spawnShootingStar() {
-  if (!starLayer) {
-    return;
-  }
-
-  const star = document.createElement("span");
-  star.className = "shooting-star";
-  star.style.left = `${Math.random() * 80 + 5}%`;
-  star.style.top = `${Math.random() * 40 + 4}%`;
-  starLayer.append(star);
-  setTimeout(() => star.remove(), 1500);
-}
-
-if (!isPerformanceLite) {
-  // Фоновая микро-анимация, если не отключено движение
-  setInterval(spawnShootingStar, 2800);
-  setTimeout(spawnShootingStar, 1200);
-}
+// Анимация падающих звезд отключена для ускорения загрузки и рендера
 
 // Проверка: попала ли карточка в видимую область
 function isCardInViewport(item) {
@@ -243,6 +226,10 @@ const menuMotionState = {
 
 // Планирует перерасчет живого движения меню в ближайшем кадре
 function requestMenuMotionUpdate() {
+  if (!ENABLE_MENU_MOTION) {
+    return;
+  }
+
   if (menuMotionState.frameId !== 0) {
     return;
   }
@@ -255,6 +242,10 @@ function requestMenuMotionUpdate() {
 
 // Подсвечивает один ближайший бургер и считает смещение для эффекта глубины
 function updateMenuMotion() {
+  if (!ENABLE_MENU_MOTION) {
+    return;
+  }
+
   if (!menuFeatures.length) {
     return;
   }
@@ -300,6 +291,10 @@ function updateMenuMotion() {
 
 // Добавляет легкий горизонтальный сдвиг от движения мыши
 function handleMenuPointerMove(event) {
+  if (!ENABLE_MENU_MOTION) {
+    return;
+  }
+
   const ratioX = event.clientX / Math.max(window.innerWidth, 1) - 0.5;
 
   menuFeatures.forEach((item) => {
@@ -325,7 +320,7 @@ function setupMenuMotion() {
     return;
   }
 
-  if (isPerformanceLite) {
+  if (!ENABLE_MENU_MOTION || isPerformanceLite) {
     menuFeatures[0]?.classList.add("is-spotlight");
     return;
   }
@@ -639,6 +634,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && investorModal && !investorModal.hidden) {
     closeInvestorModal();
   }
+
 });
 
 if (investorForm) {

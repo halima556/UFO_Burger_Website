@@ -7,12 +7,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
     <title>UFO BURGER | Galaxy Brand Website</title>
     <meta
       name="description"
       content="UFO BURGER: Premium closed burgers from distant worlds. Story, menu, crew waitlist, and business expansion."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    />
+    <link rel="preload" as="video" href="assets/media/hero-compressed.mp4" type="video/mp4" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body data-investor-whatsapp="+447961880693">
@@ -39,7 +49,7 @@
 
     <!-- Фиксированная навигация по секциям -->
     <header class="site-header">
-      <a href="#top" class="brand">UFO BURGER</a>
+      <a href="#top" class="brand brand--glow">UFO BURGER</a>
       <button
         class="nav-toggle"
         id="nav-toggle"
@@ -65,23 +75,26 @@
 
     <!-- Главный экран с ключевым позиционированием -->
     <section class="hero" id="top">
-      <video
-        class="hero-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        poster="assets/media/hero-bun.png"
-      >
-        <source src="assets/media/hero.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-overlay"></div>
+      <div class="hero-media">
+        <video
+          class="hero-video"
+          preload="auto"
+          autoplay
+          muted
+          loop
+          playsinline
+        >
+          <source src="assets/media/hero-compressed.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-overlay"></div>
+
+      </div>
       <div class="hero-content">
         <p class="eyebrow">Since 1987 - Recipes from another orbit</p>
         <h1>Premium Closed Burgers from Distant Worlds</h1>
         <p>
-          Cosmic taste, premium craft, limited first access in Wallsend. Join early and get first
-          signal when the hatch opens.
+          Cosmic flavor, premium craft, and limited first access in Wallsend. Join early and be
+          first in line when the hatch opens.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#crew">Join the waitlist</a>
@@ -104,16 +117,16 @@
           </div>
 
           <article class="legend-chapter reveal-item" style="--reveal-delay: 0.08s">
-            <p class="legend-lead">
-              1987. A light rips through the sky above Wallsend, then vanishes by dawn.
+            <p class="legend-lead legend-lead--plain">
+              <span class="legend-year">1987.</span> A streak of light cuts across Wallsend, then disappears before sunrise.
             </p>
             <p>
-              No crater. No wreckage. Just a scorched metal capsule and a coded menu blueprint
-              nobody can explain.
+              No crater. No wreckage. Only a scorched capsule and a coded menu blueprint no one
+              could decode.
             </p>
             <p>
-              Inside: signatures from distant systems, ingredients mapped to planets, and one
-              instruction stamped in red - "Serve when Earth is ready."
+              Inside were signatures from distant systems, ingredients mapped to planets, and one
+              instruction stamped in red: "Serve when Earth is ready."
             </p>
           </article>
 
@@ -121,18 +134,18 @@
             <h3>Hook + Cliffhanger</h3>
             <p class="section-subtitle">THE SIGNAL RETURNS</p>
             <p class="legend-lead">
-              For years, the capsule stayed sealed. Then this season, it activated.
+              For years, the capsule stayed sealed. This season, it activated.
             </p>
             <p>
-              One by one, the planet formulas unlocked - Mercury, Venus, Mars... all the way to
-              Pluto - each profile engineered for obsession, repeat visits, and pure word-of-mouth.
+              One by one, the planet formulas unlocked - Mercury, Venus, Mars, and beyond - each
+              profile built for craving, repeat visits, and pure word-of-mouth.
             </p>
             <blockquote class="legend-quote">
               The final protocol is still encrypted. It only opens after first contact with the Crew.
             </blockquote>
             <p>
-              That contact starts here: get launch access, unlock the transmission, and be first in
-              line when UFO BURGER opens its hatch.
+              First contact starts here: join the Crew, unlock the transmission, and take your place
+              in the first launch line.
             </p>
           </article>
         </div>
@@ -192,7 +205,7 @@
           <p class="section-subtitle">DESIGNED TO ATTRACT CUSTOMERS AND INVESTORS</p>
         </div>
         <div class="menu-switch" aria-label="Menu categories">
-          <button class="tab-btn is-active" data-filter="all">
+          <button class="tab-btn" data-filter="all">
             All
           </button>
           <button class="tab-btn" data-filter="savory">
@@ -361,7 +374,7 @@
           <article class="panel">
             <h3>Launch Access List</h3>
             <p>
-              Get first access to the opening drop, launch updates, and limited offers.
+              Get first access to launch day, menu drops, and limited offers.
             </p>
             <p id="crew-count" class="crew-count" aria-live="polite">
               No launch members have joined yet.
