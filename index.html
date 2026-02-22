@@ -1,0 +1,558 @@
+<!doctype html>
+<!--
+  Этот файл описывает структуру всей страницы UFO BURGER.
+  Пользователь видит секции: Hero, легенду, меню, форму waitlist и бизнес-блок.
+  Пользователь может листать, фильтровать меню и отправить форму.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UFO BURGER | Galaxy Brand Website</title>
+    <meta
+      name="description"
+      content="UFO BURGER: Premium closed burgers from distant worlds. Story, menu, crew waitlist, and business expansion."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-investor-whatsapp="+447961880693">
+    <!-- Тонкая верхняя линия прогресса скролла -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Плавающий быстрый CTA для инвесторов -->
+    <div class="floating-investor-cta">
+      <button class="btn btn-primary" type="button" data-open-investor-modal>
+        Investor Priority Line
+      </button>
+    </div>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+      ↑ Top
+    </button>
+
+    <!-- Фоновые слои с космическими эффектами -->
+    <div class="starfield" aria-hidden="true"></div>
+    <div class="shooting-stars" id="shooting-stars" aria-hidden="true"></div>
+    <div class="ambient-orb orb-one" aria-hidden="true"></div>
+    <div class="ambient-orb orb-two" aria-hidden="true"></div>
+    <div class="ambient-orb orb-three" aria-hidden="true"></div>
+
+    <!-- Фиксированная навигация по секциям -->
+    <header class="site-header">
+      <a href="#top" class="brand">UFO BURGER</a>
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Open main menu"
+        aria-controls="main-nav-drawer"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="main-nav-drawer" id="main-nav-drawer" hidden>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#legend">Legend</a>
+          <a href="#menu">Galaxy Menu</a>
+          <a href="#crew">Crew</a>
+          <a href="#business">Investors</a>
+        </nav>
+      </div>
+    </header>
+    <button class="nav-backdrop" id="nav-backdrop" type="button" aria-label="Close main menu" hidden></button>
+
+    <!-- Главный экран с ключевым позиционированием -->
+    <section class="hero" id="top">
+      <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="assets/media/hero-bun.png"
+      >
+        <source src="assets/media/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Since 1987 - Recipes from another orbit</p>
+        <h1>Premium Closed Burgers from Distant Worlds</h1>
+        <p>
+          Cosmic taste, premium craft, limited first access in Wallsend. Join early and get first
+          signal when the hatch opens.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#crew">Join the waitlist</a>
+          <a class="btn btn-ghost" href="#menu">Explore the menu</a>
+          <button class="btn btn-subtle" type="button" data-open-investor-modal>
+            For partners / investors
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- Большой кинематографичный блок легенды сразу после Hero -->
+      <section id="legend" class="legend-epic">
+        <div class="legend-epic__inner">
+          <div class="legend-head reveal-item" style="--reveal-delay: 0.02s">
+            <p class="kicker">01</p>
+            <h2>The Legend</h2>
+            <p class="section-subtitle">HOW IT ALL BEGAN</p>
+          </div>
+
+          <article class="legend-chapter reveal-item" style="--reveal-delay: 0.08s">
+            <p class="legend-lead">
+              1987. A light rips through the sky above Wallsend, then vanishes by dawn.
+            </p>
+            <p>
+              No crater. No wreckage. Just a scorched metal capsule and a coded menu blueprint
+              nobody can explain.
+            </p>
+            <p>
+              Inside: signatures from distant systems, ingredients mapped to planets, and one
+              instruction stamped in red - "Serve when Earth is ready."
+            </p>
+          </article>
+
+          <article class="legend-chapter reveal-item" style="--reveal-delay: 0.14s">
+            <h3>Hook + Cliffhanger</h3>
+            <p class="section-subtitle">THE SIGNAL RETURNS</p>
+            <p class="legend-lead">
+              For years, the capsule stayed sealed. Then this season, it activated.
+            </p>
+            <p>
+              One by one, the planet formulas unlocked - Mercury, Venus, Mars... all the way to
+              Pluto - each profile engineered for obsession, repeat visits, and pure word-of-mouth.
+            </p>
+            <blockquote class="legend-quote">
+              The final protocol is still encrypted. It only opens after first contact with the Crew.
+            </blockquote>
+            <p>
+              That contact starts here: get launch access, unlock the transmission, and be first in
+              line when UFO BURGER opens its hatch.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Блок с позицией бренда и целями проекта -->
+      <section id="project" class="section">
+        <div class="section-head">
+          <p class="kicker">02</p>
+          <h2>Why UFO Burger</h2>
+          <p class="section-subtitle">BIG FLAVOR. CLEAR CHOICE.</p>
+        </div>
+        <div class="grid two-col">
+          <article class="panel">
+            <h3>Planet Recipes</h3>
+            <p>Every burger has its own planet profile, texture, and flavor identity.</p>
+            <ul>
+              <li>Mercury to Pluto flavor signatures</li>
+              <li>Closed-burger format built for freshness</li>
+              <li>Distinct taste profiles you can remember</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Fast & Satisfying</h3>
+            <ul>
+              <li>Made for quick pick-up and easy repeat orders</li>
+              <li>Balanced savory menu plus sweet line</li>
+              <li>Crafted for strong flavor without heavy feel</li>
+            </ul>
+          </article>
+        </div>
+        <div class="grid four-col project-facts">
+          <article class="panel">
+            <h3>Opening Soon</h3>
+            <p>First launch in Wallsend</p>
+          </article>
+          <article class="panel">
+            <h3>Location</h3>
+            <p>Wallsend</p>
+          </article>
+          <article class="panel">
+            <h3>Signature Line</h3>
+            <p>Savory planets + sweet line</p>
+          </article>
+          <article class="panel">
+            <h3>First Access</h3>
+            <p>Join the launch access list</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Меню: savory с изображениями, sweet line только текстом -->
+      <section id="menu" class="section section-menu">
+        <div class="section-head">
+          <p class="kicker">03</p>
+          <h2>Galaxy Menu</h2>
+          <p class="section-subtitle">DESIGNED TO ATTRACT CUSTOMERS AND INVESTORS</p>
+        </div>
+        <div class="menu-switch" aria-label="Menu categories">
+          <button class="tab-btn is-active" data-filter="all">
+            All
+          </button>
+          <button class="tab-btn" data-filter="savory">
+            Savory Burgers
+          </button>
+          <button class="tab-btn" data-filter="sweet">
+            Sweet Line
+          </button>
+        </div>
+
+        <div class="menu-grid">
+          <article
+            class="menu-item menu-feature menu-feature--mercury savory reveal-item"
+            style="--reveal-delay: 0.02s"
+          >
+            <img src="assets/media/mercury2.PNG" alt="Mercury Burger" loading="lazy" />
+            <div class="menu-copy">
+              <p class="menu-type">Savory Burger</p>
+              <h3>Mercury</h3>
+              <p class="tag">Spicy, hot, sharp</p>
+              <p class="menu-detail">Beef, jalapeno, chili sauce, lime, smoked paprika.</p>
+            </div>
+          </article>
+
+          <article class="menu-item menu-feature savory reveal-item" style="--reveal-delay: 0.04s">
+            <img src="assets/media/venus.png" alt="Venus Burger" loading="lazy" />
+            <div class="menu-copy">
+              <p class="menu-type">Savory Burger</p>
+              <h3>Venus</h3>
+              <p class="tag">Creamy, soft, stretchy</p>
+              <p class="menu-detail">Chicken, melted cheese, cream sauce, a hint of honey.</p>
+            </div>
+          </article>
+
+          <article class="menu-item menu-feature savory reveal-item" style="--reveal-delay: 0.06s">
+            <img src="assets/media/mars.png" alt="Mars Burger" loading="lazy" />
+            <div class="menu-copy">
+              <p class="menu-type">Savory Burger</p>
+              <h3>Mars</h3>
+              <p class="tag">Spicy, smoky, meaty</p>
+              <p class="menu-detail">Lamb, roasted pepper, paprika, yogurt-garlic sauce.</p>
+            </div>
+          </article>
+
+          <article
+            class="menu-item menu-feature menu-feature--saturn savory reveal-item"
+            style="--reveal-delay: 0.08s"
+          >
+            <img src="assets/media/saturn.png" alt="Saturn Burger" loading="lazy" />
+            <div class="menu-copy">
+              <p class="menu-type">Savory Burger</p>
+              <h3>Saturn</h3>
+              <p class="tag">Balanced, BBQ-forward</p>
+              <p class="menu-detail">Beef, onion rings, BBQ sauce, cheddar.</p>
+            </div>
+          </article>
+
+          <article
+            class="menu-item menu-feature menu-feature--neptune savory reveal-item"
+            style="--reveal-delay: 0.1s"
+          >
+            <img src="assets/media/neptune.png" alt="Neptune Burger" loading="lazy" />
+            <div class="menu-copy">
+              <p class="menu-type">Savory Burger</p>
+              <h3>Neptune</h3>
+              <p class="tag">Cool and refreshing</p>
+              <p class="menu-detail">Fish or chicken, yogurt sauce, mint, lime.</p>
+            </div>
+          </article>
+
+          <article
+            class="menu-item menu-feature menu-feature--pluto savory reveal-item"
+            data-planet="pluto"
+            style="--reveal-delay: 0.12s"
+          >
+            <img src="assets/media/pluto.png" alt="Pluto Burger" loading="lazy" />
+            <div class="menu-copy">
+              <p class="menu-type">Savory Burger</p>
+              <h3>Pluto</h3>
+              <p class="tag">Deep, mysterious, sweet-salty</p>
+              <p class="menu-detail">Beef, black garlic sauce, sesame.</p>
+            </div>
+          </article>
+
+          <article class="menu-item menu-feature savory reveal-item" style="--reveal-delay: 0.14s">
+            <img src="assets/media/sirius1.png" alt="Sirius Burger" loading="lazy" />
+            <div class="menu-copy">
+              <p class="menu-type">Savory Burger</p>
+              <h3>Sirius</h3>
+              <p class="tag">Rich, caramel-smoky</p>
+              <p class="menu-detail">Premium beef, caramelized onion, BBQ sauce.</p>
+            </div>
+          </article>
+
+          <article class="menu-item sweet-line-item sweet reveal-item" style="--reveal-delay: 0.16s">
+            <div class="menu-copy">
+              <p class="menu-type">Sweet Line</p>
+              <h3>Aurora</h3>
+              <p class="tag">Berry-cream, light</p>
+              <p class="menu-detail">Soft bun, blueberry cream, lavender syrup.</p>
+            </div>
+          </article>
+
+          <article class="menu-item sweet-line-item sweet reveal-item" style="--reveal-delay: 0.18s">
+            <div class="menu-copy">
+              <p class="menu-type">Sweet Line</p>
+              <h3>Ice Comet</h3>
+              <p class="tag">Cold, minty, creamy</p>
+              <p class="menu-detail">Ice cream, mint, white chocolate.</p>
+            </div>
+          </article>
+
+          <article class="menu-item sweet-line-item sweet reveal-item" style="--reveal-delay: 0.2s">
+            <div class="menu-copy">
+              <p class="menu-type">Sweet Line</p>
+              <h3>Dark Matter</h3>
+              <p class="tag">Chocolate, deep, sweet-salty</p>
+              <p class="menu-detail">Chocolate ganache, sea salt, black bun.</p>
+            </div>
+          </article>
+
+          <article class="menu-item sweet-line-item sweet reveal-item" style="--reveal-delay: 0.22s">
+            <div class="menu-copy">
+              <p class="menu-type">Sweet Line</p>
+              <h3>Luna</h3>
+              <p class="tag">Milky, delicate, creamy</p>
+              <p class="menu-detail">White chocolate, coconut, cream.</p>
+            </div>
+          </article>
+
+          <article class="menu-item sweet-line-item sweet reveal-item" style="--reveal-delay: 0.24s">
+            <div class="menu-copy">
+              <p class="menu-type">Sweet Line</p>
+              <h3>Cosmic Cloud</h3>
+              <p class="tag">Airy, vanilla</p>
+              <p class="menu-detail">Whipped cream, meringue, vanilla.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Большой визуальный блок внутреннего продукта -->
+      <!-- Чтобы заменить картинку: положи свой файл как burgerinhalt.png -->
+      <section id="inside" class="section inside-section">
+        <div class="section-head inside-head">
+          <p class="kicker">04</p>
+          <h2>Inside The Orbit</h2>
+          <p class="section-subtitle">THE CORE TEXTURE EXPERIENCE</p>
+        </div>
+        <div class="inside-grid">
+          <article class="inside-shot reveal-item" style="--reveal-delay: 0.03s">
+            <img src="assets/media/burgerinhalt.png" alt="Inside view of UFO burger composition" loading="lazy" />
+            <p class="inside-caption">Inside architecture with a premium core and cinematic depth.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Форма waitlist для сбора контактов -->
+      <section id="crew" class="section">
+        <div class="section-head">
+          <p class="kicker">05</p>
+          <h2>Join the waitlist</h2>
+          <p class="section-subtitle">FIRST DROP. FIRST SIGNAL.</p>
+        </div>
+        <div class="grid two-col">
+          <article class="panel">
+            <h3>Launch Access List</h3>
+            <p>
+              Get first access to the opening drop, launch updates, and limited offers.
+            </p>
+            <p id="crew-count" class="crew-count" aria-live="polite">
+              No launch members have joined yet.
+            </p>
+          </article>
+          <form class="panel crew-form" id="crew-form">
+            <label for="name">YOUR NAME</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              minlength="2"
+              maxlength="50"
+              autocomplete="name"
+              placeholder="Enter your name"
+              required
+            />
+
+            <label for="email">EMAIL ADDRESS</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="your@email.com"
+              required
+            />
+
+            <label for="phone">PHONE / WHATSAPP</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              minlength="6"
+              maxlength="30"
+              autocomplete="tel"
+              placeholder="+44..."
+              required
+            />
+
+            <label for="message">MESSAGE (OPTIONAL)</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              maxlength="280"
+              placeholder="Tell us about your favorite planet..."
+            ></textarea>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Join the waitlist</button>
+            </div>
+            <p class="form-note">
+              We will send your first launch signal and opening updates.
+            </p>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Бизнес-блок для партнёров и инвесторов -->
+      <section id="business" class="section">
+        <div class="section-head">
+          <p class="kicker">06</p>
+          <h2>For Partners / Investors</h2>
+          <p class="section-subtitle">BRAND SYSTEM, DEMAND FLOW, DIRECT ACCESS</p>
+        </div>
+        <div class="grid four-col">
+          <article class="panel">
+            <h3>Brand Signal</h3>
+            <p>One world. One story. One instantly recognizable format.</p>
+            <ul>
+              <li>Planet-led naming and signature visual language</li>
+              <li>Premium dark cinematic identity</li>
+              <li>Built for social and word-of-mouth pull</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Demand Engine</h3>
+            <ul>
+              <li>Primary CTA: Join the waitlist</li>
+              <li>Secondary CTA: Explore the menu</li>
+              <li>Direct investor WhatsApp routing</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Reality Check</h3>
+            <p>Opening: Soon. Location details: TBD. Prices: TBD.</p>
+          </article>
+          <article class="panel">
+            <h3>Direct Contact</h3>
+            <p>Share details and intent. We continue directly on WhatsApp.</p>
+            <div class="form-actions">
+              <button class="btn btn-ghost" type="button" data-open-investor-modal>
+                Contact on WhatsApp
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>UFO BURGER - Built to attract demand, loyalty, and serious partners before opening day.</p>
+    </footer>
+
+    <!-- Модальное окно для связи с инвесторами через WhatsApp -->
+    <div class="investor-modal" id="investor-modal" hidden>
+      <div class="investor-modal__overlay" data-close-investor-modal></div>
+      <section
+        class="investor-modal__dialog panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="investor-modal-title"
+      >
+        <button class="investor-modal__close" type="button" data-close-investor-modal>
+          Close
+        </button>
+        <h2 id="investor-modal-title">Investor Contact</h2>
+        <p class="section-subtitle">SEND YOUR DETAILS TO WHATSAPP</p>
+        <form id="investor-form" class="crew-form">
+          <label for="investor-name">YOUR NAME</label>
+          <input
+            id="investor-name"
+            name="name"
+            type="text"
+            minlength="2"
+            maxlength="80"
+            autocomplete="name"
+            placeholder="Enter your name"
+            required
+          />
+
+          <label for="investor-type">LEAD TYPE</label>
+          <select id="investor-type" name="leadType" required>
+            <option value="Investor" selected>Investor</option>
+            <option value="Partner">Partner</option>
+            <option value="Customer">Customer</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label for="investor-email">EMAIL ADDRESS</label>
+          <input
+            id="investor-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="your@email.com"
+            required
+          />
+
+          <label for="investor-phone">PHONE / WHATSAPP</label>
+          <input
+            id="investor-phone"
+            name="phone"
+            type="tel"
+            minlength="6"
+            maxlength="30"
+            autocomplete="tel"
+            placeholder="+44..."
+            required
+          />
+
+          <label for="investor-company">COMPANY (OPTIONAL)</label>
+          <input
+            id="investor-company"
+            name="company"
+            type="text"
+            maxlength="80"
+            autocomplete="organization"
+            placeholder="Your company name"
+          />
+
+          <label for="investor-message">MESSAGE (OPTIONAL)</label>
+          <textarea
+            id="investor-message"
+            name="message"
+            rows="4"
+            maxlength="500"
+            placeholder="Tell us what kind of partnership or investment you are looking for..."
+          ></textarea>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Send via WhatsApp</button>
+          </div>
+          <p class="form-note">Your details will be prepared in WhatsApp before sending.</p>
+          <p id="investor-form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
